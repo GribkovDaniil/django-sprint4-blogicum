@@ -62,12 +62,12 @@ def profile(request, username):
 
 
 def post_detail(request, post_id):
-    post = get_object_or_404(prepared_posts(Post.objects.all()), pk=post_id)
-    if request.user != post.author and (
-        not post.is_published or post.pub_date > now()
-        or post.category is None or not post.category.is_published
-    ):
-        raise Http404
+    post = get_object_or_404(Post, pk=post_id)
+    if request.user != post.author:
+        post = get_object_or_404(
+            prepared_posts(Post.objects.all(), only_published=True),
+            pk=post_id
+        )
     return render(request, 'blog/detail.html', {
         'post': post,
         'comments': post.comments.select_related('author').all(),
