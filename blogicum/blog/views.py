@@ -93,7 +93,7 @@ def edit_profile(request):
 @login_required
 def create_post(request):
     form = PostForm(request.POST or None, request.FILES or None)
-    if request.method == 'POST' and form.is_valid():
+    if form.is_valid():
         post = form.save(commit=False)
         post.author = request.user
         post.save()
@@ -107,7 +107,7 @@ def edit_post(request, post_id):
     if request.user != post.author:
         return redirect('blog:post_detail', post_id=post_id)
     form = PostForm(request.POST or None, request.FILES or None, instance=post)
-    if request.method == 'POST' and form.is_valid():
+    if form.is_valid():
         form.save()
         return redirect('blog:post_detail', post_id=post_id)
     return render(request, 'blog/create.html', {'form': form})
