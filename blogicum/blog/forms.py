@@ -10,8 +10,7 @@ User = get_user_model()
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
-        fields = ('title', 'text', 'pub_date', 'image', 'category', 'location',
-                  'is_published')
+        exclude = ('author', 'created_at')
         widgets = {'pub_date': forms.DateTimeInput(
             attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'
         )}
