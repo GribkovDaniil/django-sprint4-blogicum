@@ -26,7 +26,7 @@ def visible_posts(queryset):
 def prepared_posts(queryset):
     return queryset.select_related(
         'author', 'category', 'location'
-    ).annotate(comment_count=Count('comments')).order_by('-pub_date')
+    ).annotate(comment_count=Count('comments')).order_by(*Post._meta.ordering)
 
 
 def paginated(request, queryset):
